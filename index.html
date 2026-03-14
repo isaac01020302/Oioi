@@ -1,353 +1,266 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Isaac Music</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isaac Music</title>
 
-    <style>
+<style>
 
-        html, body {
-            margin: 0;
-            height: 100%;
-            overflow: hidden;
-            touch-action: none;
-            font-family: Arial;
-            background: #0f0f0f;
-            color: white;
-        }
+html,body{
+margin:0;
+height:100%;
+overflow:hidden;
+touch-action:none;
+font-family:Arial;
+background:#0f0f0f;
+color:white;
+}
 
-        /* LOGIN */
+/* LOGIN */
 
-        #login {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #000, #400000, #ff0000);
-        }
+#login{
+position:fixed;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#000,#400000,#ff0000);
+}
 
-        .loginBox {
-            background: black;
-            padding: 30px;
-            border-radius: 15px;
-            width: 280px;
-            text-align: center;
-            box-shadow: 0 0 30px red;
-        }
+.loginBox{
+background:black;
+padding:30px;
+border-radius:15px;
+width:260px;
+text-align:center;
+box-shadow:0 0 30px red;
+}
 
-        input {
-            width: 90%;
-            padding: 10px;
-            margin: 10px 0;
-            border: none;
-            border-radius: 8px;
-        }
+input{
+width:90%;
+padding:10px;
+margin:8px 0;
+border:none;
+border-radius:8px;
+}
 
-        button {
-            background: red;
-            border: none;
-            color: white;
-            padding: 10px;
-            border-radius: 8px;
-            cursor: pointer;
-        }
+button{
+background:red;
+border:none;
+color:white;
+padding:10px;
+border-radius:8px;
+cursor:pointer;
+}
 
-        /* APP */
+/* APP */
 
-        #app {
-            display: none;
-            position: fixed;
-            width: 100%;
-            height: 100%;
-        }
+#app{
+display:none;
+position:fixed;
+width:100%;
+height:100%;
+}
 
-        header {
-            background: black;
-            padding: 15px;
-            text-align: center;
-            border-bottom: 2px solid red;
-        }
+/* HEADER */
 
-        /* BUSCA */
+header{
+background:black;
+padding:12px;
+text-align:center;
+border-bottom:2px solid red;
+}
 
-        #pesquisa {
-            width: 85%;
-            padding: 10px;
-            margin: 10px;
-            border-radius: 10px;
-            border: none;
-        }
+/* AREA CENTRAL */
 
-        /* LISTA */
+#conteudo{
+position:absolute;
+top:60px;
+bottom:120px;
+width:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+}
 
-        .lista {
-            padding: 10px;
-            height: 30vh;
-            overflow: auto;
-        }
+/* VIDEO */
 
-        .musica {
-            background: #1c1c1c;
-            padding: 10px;
-            margin-bottom: 10px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+#videoPlayer{
+max-width:95%;
+max-height:95%;
+border-radius:10px;
+border:2px solid red;
+background:black;
+}
 
-        .capa {
-            width: 50px;
-            height: 50px;
-            border-radius: 8px;
-        }
+/* PLAYER */
 
-        .nome {
-            flex: 1;
-            font-size: 14px;
-        }
+.player{
+position:fixed;
+bottom:60px;
+width:100%;
+background:#111;
+padding:10px;
+text-align:center;
+border-top:2px solid red;
+}
 
-        /* PLAYER */
+/* MENU */
 
-        .player {
-            position: fixed;
-            bottom: 60px;
-            width: 100%;
-            background: #111;
-            padding: 10px;
-            text-align: center;
-            border-top: 2px solid red;
-        }
+.menu{
+position:fixed;
+bottom:0;
+width:100%;
+height:60px;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+border-top:2px solid red;
+}
 
-        .player img {
-            width: 60px;
-            border-radius: 10px;
-            margin-bottom: 5px;
-        }
+/* CREDITOS */
 
-        /* VÍDEO CONTAINER */
+.credito{
+position:fixed;
+bottom:130px;
+right:10px;
+font-size:12px;
+}
 
-        #videoContainer {
-            display: none;
-            padding: 10px;
-            text-align: center;
-        }
-
-        #videoContainer video {
-            width: 80%;
-            max-width: 400px;
-            border: 2px solid red;
-            border-radius: 10px;
-        }
-
-        /* MENU */
-
-        .menu {
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-            height: 60px;
-            background: black;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            border-top: 2px solid red;
-        }
-
-        /* CREDITOS */
-
-        .credito {
-            position: fixed;
-            bottom: 140px;
-            right: 10px;
-            font-size: 12px;
-        }
-
-    </style>
+</style>
 </head>
+
 <body>
 
-    <!-- LOGIN -->
-    <div id="login">
-        <div class="loginBox">
-            <h2>Isaac Music</h2>
-            <input id="usuario" placeholder="Usuário">
-            <input id="senha" type="password" placeholder="Senha">
-            <button onclick="entrar()">Entrar</button>
-        </div>
-    </div>
+<!-- LOGIN -->
 
-    <!-- APP -->
-    <div id="app">
-        <header>🎧 Isaac Music</header>
-        <input id="pesquisa" placeholder="Buscar música">
-        <button onclick="buscarMusica()">Buscar</button>
+<div id="login">
 
-        <!-- Adicionar músicas do celular -->
-        <input type="file" id="arquivoMusica" accept="audio/*">
-        <button onclick="carregarMusica()">Adicionar música</button>
+<div class="loginBox">
 
-        <!-- Adicionar vídeos do celular -->
-        <input type="file" id="arquivoVideo" accept="video/*">
-        <button onclick="carregarVideo()">Adicionar vídeo</button>
+<h2>Isaac Music</h2>
 
-        <div class="lista" id="lista"></div>
+<input id="usuario" placeholder="Usuário">
+<input id="senha" type="password" placeholder="Senha">
 
-        <!-- Container do vídeo -->
-        <div id="videoContainer">
-            <video id="videoPlayer" controls></video>
-            <p id="videoTitulo"></p>
-        </div>
-    </div>
+<button onclick="entrar()">Entrar</button>
 
-    <!-- PLAYER -->
-    <div class="player">
-        <img id="capaPlayer" src="">
-        <div id="tocando">Nada tocando</div>
-        <br>
-        <button onclick="play()">▶</button>
-        <button onclick="pause()">⏸</button>
-        <button onclick="baixar()">⬇ Baixar</button>
-    </div>
+</div>
 
-    <div class="menu">
-        <button>🎵 Música</button>
-    </div>
+</div>
 
-    <div class="credito">
-        desenvolvido pelo isaactoin.com
-    </div>
+<!-- APP -->
 
-    <audio id="audio"></audio>
+<div id="app">
 
-    <script>
-        let musicas = [];
-        let videos = [];
-        let atual = null;
-        let atualVideo = null;
+<header>Isaac Music</header>
 
-        function entrar() {
-            if (usuario.value === "isaac" && senha.value === "10") {
-                login.style.display = "none";
-                app.style.display = "block";
-            } else {
-                alert("Usuário ou senha incorretos");
-            }
-        }
+<div style="text-align:center;margin-top:10px;">
 
-        /* BUSCAR MÚSICA */
-        async function buscarMusica() {
-            let nome = pesquisa.value;
-            if (!nome) return;
-            let r = await fetch("https://itunes.apple.com/search?term=" + nome + "&limit=10");
-            let d = await r.json();
+<input type="file" id="arquivoMusica" accept="audio/*">
+<button onclick="carregarMusica()">Adicionar Música</button>
 
-            musicas = [];
-            d.results.forEach(m => {
-                musicas.push({
-                    nome: m.trackName + " - " + m.artistName,
-                    url: m.previewUrl,
-                    capa: m.artworkUrl100
-                });
-            });
-            videos = []; // Limpa vídeos ao buscar nova música
-            mostrarLista();
-        }
+<br><br>
 
-        /* ADICIONAR MÚSICA DO CELULAR */
-        function carregarMusica() {
-            let arq = document.getElementById("arquivoMusica").files[0];
-            if (!arq) return;
+<input type="file" id="arquivoVideo" accept="video/*">
+<button onclick="carregarVideo()">Adicionar Vídeo</button>
 
-            let url = URL.createObjectURL(arq);
+</div>
 
-            musicas.push({
-                nome: arq.name,
-                url: url,
-                capa: ""
-            });
+<div id="conteudo">
 
-            videos = []; // Limpa vídeos ao adicionar música
-            mostrarLista();
-        }
+<video id="videoPlayer" controls></video>
 
-        /* ADICIONAR VÍDEO DO CELULAR */
-        function carregarVideo() {
-            let arq = document.getElementById("arquivoVideo").files[0];
-            if (!arq) return;
+</div>
 
-            let url = URL.createObjectURL(arq);
+</div>
 
-            videos = [{
-                nome: arq.name,
-                url: url
-            }];
+<!-- PLAYER MUSICA -->
 
-            musicas = []; // Limpa músicas ao adicionar vídeo
-            mostrarLista();
-            mostrarVideo(url, arq.name);
-        }
+<div class="player">
 
-        /* MOSTRAR LISTA */
-        function mostrarLista() {
-            let html = "";
-            musicas.forEach((m, i) => {
-                html += `
-                    <div class="musica">
-                        <img class="capa" src="${m.capa}">
-                        <div class="nome">${m.nome}</div>
-                        <button onclick="tocar(${i})">▶</button>
-                    </div>
-                `;
-            });
-            lista.innerHTML = html;
-            videoContainer.style.display = "none"; // Esconde vídeo se houver lista
-        }
+<div id="tocando">Nada tocando</div>
 
-        /* TOCAR MÚSICA */
-        function tocar(i) {
-            let m = musicas[i];
-            audio.src = m.url;
-            audio.play();
-            tocando.innerText = m.nome;
-            capaPlayer.src = m.capa;
-            atual = i;
-            videoContainer.style.display = "none"; // Esconde vídeo se estiver tocando música
-        }
+<br>
 
-        function play() {
-            if (audio.src) {
-                audio.play();
-            }
-        }
+<button onclick="play()">▶</button>
+<button onclick="pause()">⏸</button>
 
-        function pause() {
-            audio.pause();
-        }
+</div>
 
-        /* MOSTRAR VÍDEO */
-        function mostrarVideo(url, nome) {
-            videoPlayer.src = url;
-            videoTitulo.innerText = nome;
-            videoContainer.style.display = "block";
-        }
+<div class="menu">
+🎵 Player
+</div>
 
-        /* BAIXAR */
-        function baixar() {
-            if (atual === null) {
-                alert("Nenhuma música tocando");
-                return;
-            }
-            let m = musicas[atual];
-            let a = document.createElement("a");
-            a.href = m.url;
-            a.download = m.nome;
-            a.click();
-        }
-    </script>
+<div class="credito">
+desenvolvido pelo isaactoin.com
+</div>
+
+<audio id="audio"></audio>
+
+<script>
+
+function entrar(){
+
+if(usuario.value==="isaac" && senha.value==="10"){
+
+login.style.display="none"
+app.style.display="block"
+
+}else{
+
+alert("Usuário ou senha incorretos")
+
+}
+
+}
+
+/* MUSICA */
+
+function carregarMusica(){
+
+let arq=document.getElementById("arquivoMusica").files[0]
+
+if(!arq) return
+
+let url=URL.createObjectURL(arq)
+
+audio.src=url
+audio.play()
+
+tocando.innerText=arq.name
+
+}
+
+/* VIDEO */
+
+function carregarVideo(){
+
+let arq=document.getElementById("arquivoVideo").files[0]
+
+if(!arq) return
+
+let url=URL.createObjectURL(arq)
+
+videoPlayer.src=url
+videoPlayer.play()
+
+}
+
+/* CONTROLES */
+
+function play(){
+audio.play()
+}
+
+function pause(){
+audio.pause()
+}
+
+</script>
 
 </body>
 </html>
